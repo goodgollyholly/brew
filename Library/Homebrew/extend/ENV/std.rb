@@ -108,6 +108,8 @@ module Stdenv
   sig { returns(T.any(String, Pathname)) }
   def determine_cc
     s = super
+    return Formulary.factory("llvm").opt_bin/"clang" if s == "llvm_clang"
+
     DevelopmentTools.locate(s) || Pathname(s)
   end
   private :determine_cc
